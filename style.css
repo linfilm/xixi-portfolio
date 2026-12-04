@@ -49,9 +49,21 @@ button:focus-visible, a:focus-visible { outline:3px solid #e49a45; outline-offse
 .projector-light { background:linear-gradient(95deg,#ffe9b433,#f8d39e00); clip-path:polygon(78.4% 52.8%,100% 23%,100% 61.5%); animation:projection 4.3s ease-in-out infinite alternate; mix-blend-mode:screen }
 @keyframes projection { from{opacity:.07} to{opacity:.53} }
 .door { position:absolute; z-index:2; display:block; border-radius:4px; -webkit-tap-highlight-color:transparent }
-.door-web { left:2%; top:30%; width:31%; height:54% }
-.door-social { left:36%; top:31.5%; width:18.5%; height:39% }
-.door-motion { left:69.5%; top:19%; width:17%; height:57% }
+.door-web { left:2%; top:30%; width:31%; height:54%; --entry-x:37%; --entry-y:0px }
+.door-social { left:36%; top:31.5%; width:18.5%; height:39%; --entry-x:63%; --entry-y:-9px }
+.door-motion { left:69.5%; top:19%; width:17%; height:57%; --entry-x:67%; --entry-y:-21px }
+.door-entry {
+  position:absolute; left:var(--entry-x); top:var(--entry-y); transform:translate(-50%,-50%);
+  display:flex; align-items:center; justify-content:center; gap:6px; min-width:52px; min-height:44px; padding-inline:8px;
+  isolation:isolate; color:#ffebc9; font:600 clamp(.75rem,1cqw,.875rem)/1 var(--serif); white-space:nowrap;
+}
+.door-entry::before {
+  content:""; position:absolute; z-index:-1; inset:9px 0; border:1px solid #c9a66fb0; border-radius:3px;
+  background:#241a12ed; box-shadow:0 2px 8px #0d0a08a6;
+}
+.door-entry::after { content:""; width:5px; height:5px; border-top:1px solid #e8bd81; border-right:1px solid #e8bd81; transform:rotate(45deg) }
+.door:is(:focus-visible,:active,.aimed) .door-entry::before { border-color:#ffdf9f; background:#3c2a1b }
+@media (hover:hover) { .door:hover .door-entry::before { border-color:#ffdf9f; background:#3c2a1b } }
 .shop-sign { position:absolute; z-index:2; pointer-events:none; left:var(--sign-x); top:var(--sign-y); width:var(--sign-w); height:var(--sign-h); transform-origin:50% 10%; opacity:0; transition:opacity .16s,transform .25s ease-out; filter:drop-shadow(0 3px 3px #30190fe0) }
 .shop-sign::before { content:""; position:absolute; inset:0; background-image:var(--street-photo,none); background-size:100cqw auto; background-position:calc(0px - var(--sign-x)) calc(0px - var(--sign-y)); clip-path:var(--sign-shape); filter:brightness(1.21) saturate(1.12) }
 .sign-web { --sign-x:3.8cqw; --sign-y:17.1cqw; --sign-w:11.35cqw; --sign-h:8.05cqw; --sign-shape:polygon(1% 0,99% 24%,99% 100%,0 86%) }
@@ -415,6 +427,9 @@ body:has(dialog[open]) { overflow:hidden }
 #screen iframe { width:100%; height:100%; display:block; border:0 }
 .dialog-foot { margin-top:10px; font-size:.85rem; color:#d7d6c7 }
 .dialog-foot a { text-decoration:underline }
+@media (min-aspect-ratio:17/10) {
+  .door-web { --entry-x:45% }
+}
 @media(max-width:900px) {
   .bound { width:91% }
 }
@@ -442,9 +457,11 @@ body:has(dialog[open]) { overflow:hidden }
   .zoom-panel input { display:block; width:100%; margin:0; height:42px; cursor:ew-resize; accent-color:#e6b577; touch-action:pan-y }
   .zoom-ends { display:flex; justify-content:space-between; color:#d3c6ac; font-size:.76rem }
   .door { touch-action:pan-x pan-y pinch-zoom }
-  .door-web { left:2%; top:45.5%; width:25%; height:22% }
-  .door-social { left:34%; top:48%; width:27%; height:16% }
-  .door-motion { left:75%; top:44%; width:24%; height:23% }
+  .door-entry { min-width:46px }
+  .door-entry::before { inset-block:12px }
+  .door-web { left:2%; top:45.5%; width:25%; height:22%; --entry-x:57%; --entry-y:-15px }
+  .door-social { left:34%; top:48%; width:27%; height:16%; --entry-x:60%; --entry-y:-9px }
+  .door-motion { left:75%; top:44%; width:24%; height:23%; --entry-x:45%; --entry-y:-15px }
   .sign-web { --sign-x:8.6cqw; --sign-y:81.0cqw; --sign-w:14.8cqw; --sign-h:10.25cqw; --sign-shape:polygon(0 0,100% 44%,99% 100%,0 65%) }
   .sign-social { --sign-x:42.7cqw; --sign-y:86.8cqw; --sign-w:14.8cqw; --sign-h:5.6cqw; --sign-shape:polygon(1% 2%,100% 0,99% 96%,0 100%) }
   .sign-motion { --sign-x:78.8cqw; --sign-y:78.3cqw; --sign-w:14.7cqw; --sign-h:12cqw; --sign-shape:polygon(0 49%,98% 0,100% 64%,1% 100%) }
@@ -484,6 +501,7 @@ body:has(dialog[open]) { overflow:hidden }
   .studio-shortcuts a + a::before { content:""; position:absolute; left:0; width:1px; height:13px; background:#9b8d745e }
 }
 @media (max-height:500px) and (orientation:landscape) {
+  .door-motion { --entry-x:36%; --entry-y:4px }
   .street-name { font-size:clamp(32px,12cqh,56px) }
   .explore { left:auto; right:3.6%; bottom:1.5%; transform:none }
   .walk-in { font-size:1rem }
